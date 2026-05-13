@@ -17,7 +17,8 @@ public class SecurityConfig {
         UserDetails admin = User.withDefaultPasswordEncoder()
                 .username("admin")
                 .password("123") // row
-                .roles("USER", "ADMIN")
+                // .roles("USER", "ADMIN")
+                .authorities("ROLE_USER", "ROLE_ADMIN", "ORDER_READ", "ORDER_WRITE")
                 .build();
 
         UserDetails user = User
